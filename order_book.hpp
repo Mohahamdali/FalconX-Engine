@@ -14,6 +14,8 @@ struct order
     Type    type;
     int     quantity;
     long    id;
+    order(double p, Type t, int q, long i)
+        : price(p), type(t), quantity(q), id(i) {}
 };
 
 
@@ -23,9 +25,7 @@ void print_side(MapType& side)
     for (typename MapType:: iterator it = side.begin(); it != side.end(); ++it)
     {
         std::queue<order> tmp = it->second;
-
         std::cout << "Price: " << it->first << std::endl;
-
         while (!tmp.empty())
         {
             std::cout << "  ID: " << tmp.front().id
@@ -39,12 +39,14 @@ void print_side(MapType& side)
 class OrderBook
 {
     private:
-        std::map<double,std::queue<order>, std::greater<double>> bids;
-        std::map <double,std::queue<order>> asks;
+        std::map<double,std::queue<order>, std::greater<double> > bids;
+        std::map <double,std::queue<order> > asks;
         long next_id;
     public:
         OrderBook();
         void add_order(double p, Type t, int quantity);
+        int match_buy(double p, int q);
+        int match_sell(double p ,int q);
         void print();
 };
 

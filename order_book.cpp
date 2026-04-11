@@ -1,19 +1,24 @@
 #include "order_book.hpp"
 
 
-
+//this its order book implemtation
 OrderBook::OrderBook() : next_id(1){}
-
-
-
-
 void OrderBook::add_order(double p, Type t, int quantity)
 {
-    order o = {p,t,quantity,next_id++};
     if (t == BUY)
-        bids[p].push(o);
-    if (t == SELL)
-        asks[p].push(o);
+    {
+        // int leftover = match_buy(p, quantity);
+        // if (leftover > 0)
+            int leftover = quantity;
+            bids[p].emplace(p, t, leftover, next_id++);
+    }
+    else 
+    {
+        int leftover = match_sell(p,quantity);
+        if (leftover > 0)
+            asks[p].emplace(p, t, quantity, next_id++);
+        
+    }
 }
 
 
