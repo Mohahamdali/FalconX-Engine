@@ -1,0 +1,7 @@
+user order
+   ↓
+MatchingEngine
+   ↓
+OrderBook updated
+   ↓
+Trades generated

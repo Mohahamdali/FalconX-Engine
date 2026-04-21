@@ -1,32 +1,35 @@
 #include "order_book.hpp"
 
-
 //this its order book implemtation
-OrderBook::OrderBook() : next_id(1){}
-void OrderBook::add_order(double p, Type t, int quantity)
+
+order::order(Price p, Type t, int q, long i)
+    : price(p), type(t), quantity(q), id(i) {}
+
+Trade::Trade(long b, long s, Price p, int q)
+    : buy_id(b), sell_id(s), price(p), qty(q) {}
+
+void OrderBook::add(const order& o)
 {
-    if (t == BUY)
-    {
-        // int leftover = match_buy(p, quantity);
-        // if (leftover > 0)
-            int leftover = quantity;
-            bids[p].emplace(p, t, leftover, next_id++);
-    }
-    else 
-    {
-        int leftover = match_sell(p,quantity);
-        if (leftover > 0)
-            asks[p].emplace(p, t, quantity, next_id++);
-        
-    }
+    if (o.type == BUY)
+        bids[o.price].push_back(o);
+    else
+        asks[o.price].push_back(o);
 }
+
 
 
 void OrderBook::print()
 {
-    std::cout << "BIDS:" << std::endl;
-    print_side(bids);
+    std::cout << "\n=== ORDER BOOK DEBUG ===\n";
+    std::cout << "\nBIDS:\n";
+    for (const auto& [price, list] : bids)
+    {
+        std::cout << price << " -> " << list.size() << " orders\n";
+    }
 
-    std::cout << "ASKS:" << std::endl;
-    print_side(asks);
+    std::cout << "\nASKS:\n";
+    for (const auto& [price, list] : asks)
+    {
+        std::cout << price << " -> " << list.size() << " orders\n";
+    }
 }
