@@ -1,41 +1,29 @@
-CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+CXX      := g++
+CXXFLAGS := -std=c++17 -Wall -Wextra -O2
 
-TARGET = Falconx-engine
+NAME := Falconx-engine
 
-SRCS = main.cpp \
-       order_book.cpp \
-       matching_engine.cpp \
-       trading_system.cpp
+SRCS := main.cpp \
+        order_book.cpp \
+        matching_engine.cpp \
+        trading_system.cpp
 
-OBJS = $(SRCS:.cpp=.o)
+OBJS := $(SRCS:.cpp=.o)
 
-HEADERS = order_book.hpp \
-          matching_engine.hpp \
-          trading_system.hpp \
-          logger.hpp
+all: $(NAME)
 
-all: $(TARGET)
+$(NAME): $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $@
 
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
-
-main.o: main.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c main.cpp
-
-order_book.o: order_book.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c order_book.cpp
-
-matching_engine.o: matching_engine.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c matching_engine.cpp
-
-trading_system.o: trading_system.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c trading_system.cpp
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
 
 fclean: clean
-	rm -f $(TARGET)
+	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
