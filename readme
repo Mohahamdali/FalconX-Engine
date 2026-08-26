@@ -1,7 +1,13 @@
-user order
-   ↓
-MatchingEngine
-   ↓
-OrderBook updated
-   ↓
-Trades generated
+Order Request
+    ↓
+Risk Management
+    ↓
+Check available balance
+    ↓
+Reserve funds/assets
+    ↓
+Matching Engine
+    ↓
+Trade
+    ↓
+Settlement

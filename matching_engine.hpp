@@ -11,9 +11,12 @@ class MatchingEngine
 {
     public:
         MatchingEngine();
-        void match(order& o, OrderBook& book, std::vector<Trade>& trades);
+        void match(order& o, OrderBook& book, std::vector<Trade>& trades ,\
+        std::vector<order> &order_history);
     private:
         Logger logger;
-        void match_buy(order& o, OrderBook& book, std::vector<Trade>& trades);
-        void match_sell(order& o, OrderBook& book, std::vector<Trade>& trades);
+        void match_buy(order& o, OrderBook& book, std::vector<Trade>& trades ,\
+        std::vector<order> &order_history);
+        void match_sell(order& o, OrderBook& book, std::vector<Trade>& trades ,\
+        std::vector<order> &order_history);
 };

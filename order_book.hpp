@@ -4,12 +4,20 @@
 #include <algorithm>
 #include <iostream>
 #include <map>
-#include <queue>
 #include <list>
 #include <vector>
 using Price = long long;
 
 enum Type {BUY, SELL};
+
+
+enum OrderStatus
+{
+    UNFILLED,
+    PARTIALLY_FILLED,
+    FILLED,
+    CANCELLED
+};
 
 struct order
 {
@@ -17,7 +25,9 @@ struct order
     Type type;
     int quantity;
     long id;
-
+    int rem_quantity;
+    OrderStatus status;
+    long account_id;
     order(Price p, Type t, int q, long i);
 };
 
@@ -40,6 +50,7 @@ class OrderBook
         std::map<Price, std::list<order>> asks;
         void add(const order& o);
         void print();
+        bool cancel_order(long long id, Type type, std::vector<order>& order_history);
 };
 
 
