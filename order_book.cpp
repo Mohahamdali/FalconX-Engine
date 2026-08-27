@@ -1,10 +1,30 @@
 #include "order_book.hpp"
 
-order::order(Price p, Type t, int q, long i)
-    : price(p), type(t), quantity(q), id(i) ,rem_quantity(q), status(UNFILLED){}
+order::order(Price p, Type t, int q, long i, long long account_id)
+    : price(p),
+      type(t),
+      quantity(q),
+      id(i),
+      rem_quantity(q),
+      status(UNFILLED),
+      account_id(account_id)
+{
+}
 
-Trade::Trade(long b, long s, Price p, int q)
-    : buy_id(b), sell_id(s), price(p), qty(q) {}
+Trade::Trade(long long b,
+             long long s,
+             long long buyer_account,
+             long long seller_account,
+             Price p,
+             int q)
+    : buy_order_id(b),
+      sell_order_id(s),
+      buyer_account_id(buyer_account),
+      seller_account_id(seller_account),
+      price(p),
+      quantity(q)
+{
+}
 
 void OrderBook::add(const order& o)
 {

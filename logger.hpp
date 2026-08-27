@@ -2,7 +2,8 @@
 #include <fstream>
 #include <string>
 #include <ctime>
-
+#include <sstream>
+#include <iomanip>
 class Logger
 {
 private:

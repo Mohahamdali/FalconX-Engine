@@ -16,26 +16,37 @@ void MatchingEngine::match_buy(order& o, OrderBook& book, std::vector<Trade>& tr
     {
         if (it->first > o.price)
             break;
-
         auto& list = it->second;
 
         while (!list.empty() && o.rem_quantity > 0)
         {
             auto& sell = list.front();
+            if (sell.account_id  == o.account_id)
+            {
+                o.status = CANCELLED;
+                return;
+            }
             int qnty = std::min(sell.rem_quantity, o.rem_quantity);
 
-            trades.emplace_back(
-                o.id,
-                sell.id,
-                it->first,
+           trades.emplace_back(
+                o.id,              
+                sell.id,           
+                o.account_id,      
+                sell.account_id,   
+                it->first,         
                 qnty
             );
-            logger.log(
-                "TRADE buy=" + std::to_string(o.id) +
-                " sell=" + std::to_string(sell.id) +
-                " price=" + std::to_string(it->first) +
-                " qty=" + std::to_string(qnty)
-            );
+            std::ostringstream log;
+            log << std::left
+                << "TRADE | "
+                << "BUY_ORDER="  << std::setw(6) << o.id
+                << " BUYER="     << std::setw(6) << o.account_id
+                << " SELL_ORDER=" << std::setw(6) << sell.id
+                << " SELLER="     << std::setw(6) << sell.account_id
+                << " PRICE="      << std::setw(8) << it->first
+                << " QTY="        << qnty;
+
+            logger.log(log.str());
             o.rem_quantity -= qnty;
             sell.rem_quantity -= qnty;
             if (sell.rem_quantity == 0)
@@ -67,31 +78,41 @@ void MatchingEngine::match_sell(order& o, OrderBook& book, std::vector<Trade>& t
     {
         if (it->first < o.price)
             break;
-
+        
         auto& list = it->second;
-
+        
         while (!list.empty() && o.rem_quantity > 0)
         {
             auto& buy = list.front();
-
+            if(buy.account_id == o.account_id)
+            {
+                o.status = CANCELLED;
+                return ;
+            }
             int qnty =
                 std::min(o.rem_quantity, buy.rem_quantity);
 
             trades.emplace_back(
-                buy.id,
-                o.id,
-                it->first,
+                buy.id,            
+                o.id,               
+                buy.account_id,    
+                o.account_id,     
+                it->first,         
                 qnty
             );
+            std::ostringstream log;
 
-            logger.log(
-                "TRADE buy=" + std::to_string(buy.id) +
-                " sell=" + std::to_string(o.id) +
-                " price=" + std::to_string(it->first) +
-                " qty=" + std::to_string(qnty)
-            );
+            log << std::left
+                << "TRADE | "
+                << "BUY_ORDER="   << std::setw(6) << buy.id
+                << " BUYER="      << std::setw(6) << buy.account_id
+                << " SELL_ORDER=" << std::setw(6) << o.id
+                << " SELLER="     << std::setw(6) << o.account_id
+                << " PRICE="      << std::setw(8) << it->first
+                << " QTY="        << qnty;
 
-            o.rem_quantity -= qnty;
+            logger.log(log.str());
+            o.rem_quantity -= qnty; 
             buy.rem_quantity -= qnty;
 
             if (buy.rem_quantity == 0)
@@ -123,3 +144,4 @@ void MatchingEngine::match(order& o, OrderBook& book, std::vector<Trade>& trades
     else
         match_sell(o, book, trades,order_history);
 }
+

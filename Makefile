@@ -6,7 +6,8 @@ NAME := Falconx-engine
 SRCS := main.cpp \
         order_book.cpp \
         matching_engine.cpp \
-        trading_system.cpp
+        trading_system.cpp \
+		account.cpp
 
 OBJS := $(SRCS:.cpp=.o)
 

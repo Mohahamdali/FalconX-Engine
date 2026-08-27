@@ -6,10 +6,10 @@
 #include <map>
 #include <list>
 #include <vector>
+
 using Price = long long;
 
 enum Type {BUY, SELL};
-
 
 enum OrderStatus
 {
@@ -27,19 +27,28 @@ struct order
     long id;
     int rem_quantity;
     OrderStatus status;
-    long account_id;
-    order(Price p, Type t, int q, long i);
+    long long account_id;
+    order(Price p, Type t, int q, long i, long long account_id);
 };
 
 struct Trade
 {
-    long buy_id;
-    long sell_id;
-    Price price;
-    int qty;
-    Trade(long b, long s, Price p, int q);
-};
+    long long buy_order_id;
+    long long sell_order_id;
 
+    long long buyer_account_id;
+    long long seller_account_id;
+
+    Price price;
+    int quantity;
+    Trade(long long b,
+          long long s,
+          long long buyer_account,
+          long long seller_account,
+          Price p,
+          int q);
+
+};
 
 
 
