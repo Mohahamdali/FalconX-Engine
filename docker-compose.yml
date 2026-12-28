@@ -1,0 +1,64 @@
+name: falconx
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: falconx
+      POSTGRES_USER: falconx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "falconx"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies new SQL migrations and exits. The api starts only if this succeeds.
+  migrate:
+    build: ./api
+    image: falconx-api
+    command: ["node", "dist/migrate.js"]
+    environment:
+      DATABASE_URL: &database_url postgres://falconx:${POSTGRES_PASSWORD}@postgres:5432/falconx
+    networks: [backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck: { disable: true }
+
+  api:
+    image: falconx-api
+    pull_policy: never # built by the migrate service
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DATABASE_URL: *database_url
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+    networks: [backend, frontend]
+    depends_on:
+      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports: ["${WEB_PORT:-8080}:8080"]
+    networks: [frontend]
+    depends_on:
+      api: { condition: service_healthy }
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  pg_data:
