@@ -13,6 +13,7 @@ class MatchingEngine
         explicit MatchingEngine(const std::string& log_file);
         void match(order& o, OrderBook& book, std::vector<Trade>& trades ,\
         std::vector<order> &order_history);
+        bool log_trades = true;
     private:
         Logger logger;
         void match_buy(order& o, OrderBook& book, std::vector<Trade>& trades ,\
