@@ -1,0 +1,5 @@
+*
+!proto/*.proto
+!engine/*.cpp
+!engine/*.hpp
+!engine/Makefile

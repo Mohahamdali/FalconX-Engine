@@ -1,3 +1,4 @@
+#include <exception>
 #include <iostream>
 #include "trading_system.hpp"
 
@@ -6,24 +7,33 @@ static void show(const TradingSystem& system, const char* name, const OrderResul
     std::cout << name << ": error=" << error_to_string(result.error)
               << " id=" << result.order_id
               << " status=" << status_to_string(result.status)
-              << " filled=" << result.filled << "\n";
+              << " filled=" << result.filled
+              << (result.duplicate ? " (already done before)" : "") << "\n";
     for (long long id = 1; id <= 2; ++id)
     {
         const Account* a = system.find_account(id);
         std::cout << "  account " << id
                   << " cash=" << a->available_cash << " (reserved " << a->reserved_cash << ")"
-                  << " asset=" << a->available_asset << " (reserved " << a->reserved_asset << ")\n";
+                  << " BTC=" << a->coin("BTC").available << " (reserved " << a->coin("BTC").reserved << ")\n";
     }
 }
 
-int main()
+int main(int argc, char** argv)
 {
-    TradingSystem system;
-    system.add_account(1, 1000, 10);
-    system.add_account(2, 1000, 10);
+    try
+    {
+        TradingSystem system("trades.log", argc > 1 ? argv[1] : "engine.journal");
+        system.add_account(1, 1000, {{"BTC", 10}});
+        system.add_account(2, 1000, {{"BTC", 10}});
 
-    show(system, "account 1 buys 1 at 1000", system.process_order(1, "a1", 1000, BUY, 1));
-    show(system, "account 2 sells 5 at 50", system.process_order(2, "b1", 50, SELL, 5));
+        show(system, "account 1 buys 1 at 1000", system.process_order({1, "a1", "BTC", BUY, 1000, 1}));
+        show(system, "account 2 sells 5 at 50", system.process_order({2, "b1", "BTC", SELL, 50, 5}));
 
-    system.print_order_history();
+        system.print_order_history();
+    }
+    catch (const std::exception& problem)
+    {
+        std::cerr << problem.what() << "\n";
+        return 1;
+    }
 }

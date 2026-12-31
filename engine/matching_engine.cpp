@@ -46,7 +46,8 @@ void MatchingEngine::match_buy(order& o, OrderBook& book, std::vector<Trade>& tr
                 << " PRICE="      << std::setw(8) << it->first
                 << " QTY="        << qnty;
 
-            logger.log(log.str());
+            if (log_trades)
+                logger.log(log.str());
             o.rem_quantity -= qnty;
             sell.rem_quantity -= qnty;
             if (sell.rem_quantity == 0)
@@ -112,7 +113,8 @@ void MatchingEngine::match_sell(order& o, OrderBook& book, std::vector<Trade>& t
                 << " PRICE="      << std::setw(8) << it->first
                 << " QTY="        << qnty;
 
-            logger.log(log.str());
+            if (log_trades)
+                logger.log(log.str());
             o.rem_quantity -= qnty; 
             buy.rem_quantity -= qnty;
 
