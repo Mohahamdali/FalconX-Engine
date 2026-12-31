@@ -5,7 +5,7 @@ A paper trading platform. **Fake money only.**
 | Folder | What it is | State |
 | --- | --- | --- |
 | `engine/` | C++ matching engine: risk check, matching, settlement | Works on its own, not connected yet |
-| `backend/` | Django API | Empty |
+| `backend/` | Django API | Starts, has a user model. No API yet, uses SQLite for now |
 | `frontend/` | React app | Empty |
 
 - `FIXES.md`: what was fixed in the engine, and how
@@ -19,6 +19,19 @@ Needs `g++` and `make`.
 cd engine
 make && ./Falconx-engine   # build and run a small example
 make test                  # run the tests
+```
+
+## Backend
+
+Needs Python 3.12 or newer, and `DJANGO_SECRET_KEY` in `.env` (see `.env.example`).
+
+```sh
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver   # http://127.0.0.1:8000
+python manage.py test
 ```
 
 ## Database

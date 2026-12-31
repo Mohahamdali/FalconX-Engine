@@ -89,8 +89,10 @@ cd engine && make test
 
 ## 4. Project setup
 
-- C++ files are in `engine/`. `frontend/` and `backend/` exist but are empty.
+- C++ files are in `engine/`. `frontend/` exists but is empty.
 - `docker-compose.yml` starts PostgreSQL. The services that used the deleted
   `api/` and `web/` folders were removed from it.
+- `docker-compose.test.yml` was removed. It only tested `api/` and `web/`.
+- `.env.example` has only the settings in use.
 - `README.md` describes the project as it is now.
 - `.gitignore` ignores the files that the engine build creates.

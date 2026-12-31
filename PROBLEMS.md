@@ -14,7 +14,7 @@ Updated on 2026-12-31. The problems that are already fixed are in `FIXES.md`.
 
 ## Project
 
-- **`backend/` and `frontend/` are empty.** This is step 1, the current step.
+- **`backend/` is only a start.** It has a user model, but no login API yet, and
+  it uses SQLite instead of PostgreSQL.
+- **`frontend/` is empty.** This is also step 1, the current step.
   The old code is in git, in commit `3120ef9`.
-- **`docker-compose.test.yml` does not work.** It tests the deleted `api/` and
-  `web/` folders. Replace it when the new backend and frontend have tests.

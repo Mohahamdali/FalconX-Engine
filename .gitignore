@@ -6,3 +6,6 @@ coverage/
 *.d
 engine/Falconx-engine
 engine/engine-tests
+.venv/
+__pycache__/
+db.sqlite3
