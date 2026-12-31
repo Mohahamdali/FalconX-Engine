@@ -21,7 +21,7 @@ export function ResendButton({ email }: { email: string }) {
         type="button"
         onClick={resend}
         aria-disabled={sending}
-        className="mt-6 h-12 w-full cursor-pointer rounded-xl border border-edge font-semibold transition-colors hover:border-up aria-disabled:cursor-wait aria-disabled:opacity-70"
+        className="btn-outline mt-6 w-full"
       >
         {sending ? 'Sending…' : 'Send a new link'}
       </button>

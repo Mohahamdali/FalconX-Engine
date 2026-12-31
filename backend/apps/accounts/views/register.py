@@ -1,5 +1,4 @@
 import re
-import unicodedata
 from datetime import datetime
 
 from django.contrib.auth.password_validation import validate_password
@@ -18,6 +17,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
 from ..emails import send_verification_email
+from ..helpers import error, has_control_characters
 from ..models import User, age_on, validate_adult
 
 FIELDS = ["first_name", "last_name", "email", "password", "date_of_birth", "phone", "country"]
@@ -26,14 +26,6 @@ FIELDS = ["first_name", "last_name", "email", "password", "date_of_birth", "phon
 class RegisterThrottle(AnonRateThrottle):
     scope = "register"
     rate = "5/min"
-
-
-def error(field, message, status=400):
-    return Response({"field": field, "error": message}, status=status)
-
-
-def has_control_characters(text):
-    return any(unicodedata.category(letter) in ("Cc", "Cs") for letter in text)
 
 
 @api_view(["POST"])

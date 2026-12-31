@@ -41,6 +41,18 @@
   letter-spacing: -0.04em;
 }
 
+@utility btn-primary {
+  @apply inline-flex h-12 cursor-pointer items-center justify-center rounded-xl bg-up px-5 font-semibold text-ink transition-colors hover:bg-up-bright aria-disabled:cursor-wait aria-disabled:opacity-70;
+}
+
+@utility btn-outline {
+  @apply inline-flex h-12 cursor-pointer items-center justify-center rounded-xl border border-edge px-5 font-semibold transition-colors hover:border-up aria-disabled:cursor-wait aria-disabled:opacity-70;
+}
+
+@utility link {
+  @apply font-medium text-up underline-offset-4 hover:underline;
+}
+
 @utility glow {
   background-image:
     radial-gradient(60% 50% at 15% 0%, rgb(63 224 176 / 0.13), transparent),
