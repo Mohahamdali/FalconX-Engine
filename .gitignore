@@ -9,3 +9,12 @@ engine/engine-tests
 .venv/
 __pycache__/
 db.sqlite3
+staticfiles/
+
+
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "Django==5.2.*"
+django-admin startproject config .
+python manage.py runserver

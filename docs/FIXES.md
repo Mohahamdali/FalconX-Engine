@@ -90,7 +90,7 @@ cd engine && make test
 ## 4. Project setup
 
 - C++ files are in `engine/`. `frontend/` exists but is empty.
-- `docker-compose.yml` starts PostgreSQL. The services that used the deleted
+- `docker-compose.yml` starts PostgreSQL, Django and nginx. The old services that used the deleted
   `api/` and `web/` folders were removed from it.
 - `docker-compose.test.yml` was removed. It only tested `api/` and `web/`.
 - `.env.example` has only the settings in use.

@@ -6,7 +6,7 @@ Browser (React) -> nginx -> Django backend -> C++ engine
                               PostgreSQL
 
 - frontend/: React, Vite, TypeScript, Tailwind. Display only, never trusted.
-- backend/: Django, Django Ninja. Accounts, validation, API, history.
+- backend/: Django, Django REST Framework (DRF). Accounts, validation, API, history.
 - engine/: C++. Risk check, matching, settlement. All C++ files and the Makefile live here.
 - PostgreSQL: users, and a copy of orders, trades and balances for queries.
 - gRPC connects backend and engine (contract in proto/). Not built yet.

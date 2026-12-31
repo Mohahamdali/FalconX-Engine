@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', sans-serif;
+
+  --color-ink: #061214;
+  --color-panel: #0b1b1e;
+  --color-field: #10252a;
+  --color-line: #1b353a;
+  --color-edge: #54757b;
+  --color-text: #eaf4f3;
+  --color-muted: #93aeb1;
+  --color-up: #3fe0b0;
+  --color-up-bright: #74f0cb;
+  --color-down: #ff7a70;
+
+  --animate-rise: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink font-sans text-text antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-up;
+  }
+}
+
+@utility type-display {
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+@utility glow {
+  background-image:
+    radial-gradient(60% 50% at 15% 0%, rgb(63 224 176 / 0.13), transparent),
+    radial-gradient(50% 45% at 75% 100%, rgb(38 120 140 / 0.2), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
