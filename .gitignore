@@ -2,3 +2,7 @@ node_modules/
 dist/
 coverage/
 .env
+*.o
+*.d
+engine/Falconx-engine
+engine/engine-tests
