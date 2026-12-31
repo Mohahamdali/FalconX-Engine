@@ -5,8 +5,8 @@ A paper trading platform. **Fake money only.**
 | Folder | What it is | State |
 | --- | --- | --- |
 | `engine/` | C++ matching engine: risk check, matching, settlement | Works on its own, not connected yet |
-| `backend/` | Django API | Runs with PostgreSQL. Users can register, confirm their email, log in and log out |
-| `frontend/` | React app | Register and confirm email pages. No login page yet |
+| `backend/` | Django API | Runs with PostgreSQL. Accounts are finished: register, confirm email, log in, log out, forgot password |
+| `frontend/` | React app | Home page and all the account pages. No trading page yet |
 | `nginx/` | The web server's settings | Serves the React app and passes `/api/` to Django |
 
 - `docs/FIXES.md`: what was fixed in the engine, and how
@@ -65,9 +65,9 @@ Needs Node 22 or newer.
 frontend/src/
 ├── pages/       one file for each page, like Register.tsx
 ├── components/  small parts that pages share
-├── lib/         requests to the API, and the country list
+├── lib/         requests to the API, form logic, the country list
 ├── tests/       one test file for each page
-└── main.tsx     starts the app
+└── main.tsx     chooses the page from the address
 ```
 
 Start Docker first (it gives the API), then:
@@ -90,6 +90,8 @@ backend/
 │       ├── migrations/  database changes, made by Django
 │       ├── models.py    the tables
 │       ├── urls.py      the addresses
+│       ├── emails.py    the links and emails we send
+│       ├── helpers.py   small functions the views share
 │       └── admin.py     the admin page
 ├── config/        settings, web addresses, health check
 └── manage.py

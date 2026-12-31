@@ -13,7 +13,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from ..brevo_backend import BrevoEmailBackend
-from ..emails import make_token
+from ..emails import make_verify_token
 from ..models import User
 from .test_register import PERSON
 
@@ -51,12 +51,12 @@ class VerifyEmailTests(TestCase):
         self.assertEqual(self.post("login/", **login).status_code, 200)
 
     def test_opening_the_link_twice_is_fine(self):
-        token = make_token(self.make_user())
+        token = make_verify_token(self.make_user())
         self.assertEqual(self.post("verify-email/", token=token).status_code, 204)
         self.assertEqual(self.post("verify-email/", token=token).status_code, 204)
 
     def test_link_stops_working_after_a_day(self):
-        token = make_token(self.make_user())
+        token = make_verify_token(self.make_user())
         tomorrow = timezone.now().timestamp() + timedelta(days=1, minutes=1).total_seconds()
         with patch("django.core.signing.time.time", return_value=tomorrow):
             self.assertEqual(self.post("verify-email/", token=token).status_code, 400)
@@ -65,7 +65,7 @@ class VerifyEmailTests(TestCase):
     def test_bad_tokens(self):
         user = self.make_user()
         other_purpose = signing.dumps({"id": user.id, "email": user.email}, salt="other")
-        bad = ["", None, 5, "abc", "\ud800", "é:é:é", make_token(user) + "x", other_purpose]
+        bad = ["", None, 5, "abc", "\ud800", "é:é:é", make_verify_token(user) + "x", other_purpose]
         for token in bad:
             cache.clear()
             with self.subTest(token=token):
@@ -74,7 +74,7 @@ class VerifyEmailTests(TestCase):
 
     def test_old_link_fails_after_the_email_changed(self):
         user = self.make_user()
-        token = make_token(user)
+        token = make_verify_token(user)
         user.email = "new@example.com"
         user.save()
         self.assertEqual(self.post("verify-email/", token=token).status_code, 400)
